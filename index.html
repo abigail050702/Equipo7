@@ -1,8 +1,373 @@
-<html>
-  <head>
-    <title> EQUIPO7 </title>
-  </head>
-  <body>
-    <h1> EQUIPO7 </h1>
-  </body>
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Administración de BD</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f8fafc;
+    color: #334155;
+}
+
+header {
+    background: #c7d2fe;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: #e0e7ff;
+}
+
+nav button {
+    padding: 10px 20px;
+    border: none;
+    background: #c7d2fe;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.section {
+    display: none;
+    padding: 30px;
+}
+
+.active {
+    display: block;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    line-height: 1.6;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.code {
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 10px;
+    font-family: monospace;
+    margin-top: 10px;
+}
+
+/* TABLA PROFESIONAL */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #cbd5f5;
+    text-align: center;
+}
+
+th {
+    background: #c7d2fe;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Administración de Bases de Datos</h1>
+<p>Operación, Mantenimiento y Archivos Log</p>
+</header>
+
+<nav>
+<button onclick="show('op')">Operación</button>
+<button onclick="show('logs')">Logs</button>
+<button onclick="show('gestores')">Gestores</button>
+</nav>
+
+<!-- OPERACIÓN -->
+
+<div id="op" class="section active">
+
+<h2> Operación y Mantenimiento</h2>
+
+<div class="grid">
+
+<div class="card wide">
+<h3>Definición</h3>
+<p>
+La operación y el mantenimiento de bases de datos son procesos esenciales para asegurar que la información se gestione de manera correcta, segura y continua. La operación incluye todas las actividades diarias necesarias para que la base de datos funcione, como el acceso de usuarios, la ejecución de consultas y la supervisión del sistema. Estas acciones permiten que los datos estén disponibles y se utilicen de forma eficiente en todo momento.
+</p>
+<p>
+El mantenimiento se enfoca en conservar el buen funcionamiento de la base de datos a lo largo del tiempo. Incluye tareas como realizar respaldos, corregir errores, optimizar el rendimiento y actualizar el sistema. Su objetivo es prevenir fallas, evitar la pérdida de información y mejorar el desempeño general. En conjunto, la operación y el mantenimiento garantizan que la base de datos sea confiable, segura y eficiente.
+</p>
+</div>
+
+<div class="card">
+<h3>Gestión de datos</h3>
+<ul>
+<li><b>Altas:</b> Inserción de registros.</li>
+<li><b>Bajas:</b> Eliminación lógica o física.</li>
+<li><b>Modificaciones:</b> Actualización de datos.</li>
+</ul>
+<p>
+En sistemas productivos se prioriza la baja lógica para mantener trazabilidad.
+</p>
+</div>
+
+<div class="card">
+<h3>Procesamiento de archivos</h3>
+<p>
+Los datos se almacenan en estructuras que requieren actualización constante. En archivos secuenciales, la inserción fuera de orden implica reconstrucción del archivo.
+</p>
+</div>
+
+<div class="card">
+<h3>Control del sistema</h3>
+<p>
+El DBA administra el estado del sistema mediante arranque y apagado controlado, asegurando consistencia de transacciones.
+</p>
+
+<div class="code">
+startup mount;
+startup open;
+shutdown immediate;
+</div>
+</div>
+
+<div class="card">
+<h3>Administración estructural</h3>
+<div class="code">
+DESCRIBE tabla;
+SHOW TABLES;
+ALTER TABLE usuarios ADD edad INT;
+</div>
+<p>
+Permite inspeccionar y modificar la estructura de la base de datos.
+</p>
+</div>
+
+<div class="card">
+<h3>Importancia</h3>
+<p>
+Una mala gestión provoca degradación del rendimiento, inconsistencias y posibles fallos críticos.
+</p>
+</div>
+
+</div>
+
+<h2> Ejemplos por gestor</h2>
+
+<div class="grid">
+
+<div class="card">
+<h4>MySQL</h4>
+<div class="code">EXPLAIN SELECT * FROM ventas;</div>
+<p>
+Muestra el plan de ejecución de la consulta, indicando acceso a tablas, uso de índices y costo estimado.
+</p>
+</div>
+
+<div class="card">
+<h4>MariaDB</h4>
+<div class="code">SHOW PROCESSLIST;</div>
+<p>
+Lista procesos activos, permitiendo identificar bloqueos o consultas en ejecución prolongada.
+</p>
+</div>
+
+<div class="card">
+<h4>PostgreSQL</h4>
+<div class="code">VACUUM ANALYZE ventas;</div>
+<p>
+Elimina registros obsoletos y actualiza estadísticas utilizadas por el optimizador.
+</p>
+</div>
+
+<div class="card">
+<h4>Oracle</h4>
+<div class="code">SELECT * FROM v$session;</div>
+<p>
+Consulta las sesiones activas y permite monitorear concurrencia y bloqueos.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- LOGS -->
+
+<div id="logs" class="section">
+
+<h2> Archivos Log</h2>
+
+<div class="grid">
+
+<div class="card wide">
+<h3>Definición</h3>
+<p>
+Los archivos log en un sistema gestor de bases de datos (SGBD) son registros donde se almacena información sobre todas las actividades y cambios que ocurren dentro de la base de datos. Estos archivos permiten llevar un control de las operaciones realizadas, como inserciones, actualizaciones, eliminaciones y accesos de usuarios, lo que facilita el seguimiento y análisis del comportamiento del sistema.
+</p>
+<p>
+Su función principal es apoyar la recuperación de datos en caso de fallos, ya que registran cada transacción realizada. Si ocurre un error o una caída del sistema, los logs permiten restaurar la base de datos a un estado correcto. Además, también son útiles para detectar errores, monitorear el rendimiento y mejorar la seguridad, ya que permiten identificar accesos no autorizados o actividades inusuales.
+</p>
+</div>
+
+<div class="card">
+<h3>Funciones clave</h3>
+<ul>
+<li>Recuperación de transacciones individuales</li>
+<li>Reversión de transacciones incompletas</li>
+<li>Soporte a replicación</li>
+<li>Alta disponibilidad</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Gestión del log</h3>
+<p>
+El log debe ser truncado periódicamente para evitar crecimiento excesivo que afecte el rendimiento del sistema.
+</p>
+</div>
+
+<div class="card wide">
+<h3>Backup y recuperación</h3>
+<p>
+Una estrategia de backup permite proteger la información y restaurarla ante fallos del sistema, errores humanos o desastres.
+</p>
+<ul>
+<li>Planificación de escenarios de fallo</li>
+<li>Monitoreo de respaldos</li>
+<li>Recuperación controlada</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Tipos de backup</h3>
+<p><b>Físico:</b> Copia directa de archivos.</p>
+<p><b>Lógico:</b> Exportación de estructuras y datos.</p>
+</div>
+
+<div class="card">
+<h3>Importancia</h3>
+<p>
+Sin logs, no es posible recuperar la base de datos ni garantizar integridad de la información.
+</p>
+</div>
+
+</div>
+
+<h2> Ejemplos por gestor</h2>
+
+<div class="grid">
+
+<div class="card">
+<h4>MySQL</h4>
+<div class="code">SHOW BINARY LOGS;</div>
+<p>Consulta los archivos de registro de cambios.</p>
+</div>
+
+<div class="card">
+<h4>MariaDB</h4>
+<div class="code">SHOW VARIABLES LIKE 'log_error';</div>
+<p>Muestra configuración y ubicación del log de errores.</p>
+</div>
+
+<div class="card">
+<h4>PostgreSQL</h4>
+<div class="code">WAL</div>
+<p>Registra cambios antes de su ejecución para garantizar recuperación.</p>
+</div>
+
+<div class="card">
+<h4>Oracle</h4>
+<div class="code">ARCHIVE LOG LIST;</div>
+<p>Consulta logs archivados usados en recuperación.</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- GESTORES -->
+
+<div id="gestores" class="section">
+
+<h2> Comparación de Gestores</h2>
+
+<table>
+<tr>
+<th>Gestor</th>
+<th>Uso principal</th>
+<th>Operación</th>
+<th>Logs</th>
+<th>Ventaja clave</th>
+</tr>
+
+<tr>
+<td>MySQL</td>
+<td>Aplicaciones web</td>
+<td>EXPLAIN</td>
+<td>Binary Log</td>
+<td>Rápido y facil de usar</td>
+</tr>
+
+<tr>
+<td>MariaDB</td>
+<td>Alternativa optimizada</td>
+<td>Processlist</td>
+<td>Error Log</td>
+<td>Mayor rendimiento</td>
+</tr>
+
+<tr>
+<td>PostgreSQL</td>
+<td>Sistemas críticos</td>
+<td>VACUUM</td>
+<td>WAL</td>
+<td>Alta integridad de datos</td>
+</tr>
+
+<tr>
+<td>Oracle</td>
+<td>Empresarial</td>
+<td>v$session</td>
+<td>Redo Log</td>
+<td>Maxima seguridad y escalabilidad</td>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+function show(id) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
 </html>
+
